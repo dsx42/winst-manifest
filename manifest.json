@@ -36,7 +36,7 @@
     {
       "id": "7-Zip-CLI",
       "name": "7-Zip CLI",
-      "description": "解压引擎（从7-Zip 完整安装版提取，不含图形界面，无需安装、不写系统项）",
+      "description": "解压引擎（7-Zip 命令行版，不含图形界面）",
       "group": "解压缩",
       "homepage": "https://www.7-zip.org/",
       "type": "portable",
@@ -63,9 +63,9 @@
     {
       "id": "FluxDown-CLI",
       "name": "FluxDown CLI",
-      "description": "下载引擎（winst 下载软件包时使用；命令行版，无需安装、不写系统项）",
+      "description": "下载引擎（winst 下载软件包时使用）",
       "group": "下载",
-      "homepage": "https://fluxdown.zerx.dev/docs/zh/api/cli/",
+      "homepage": "https://github.com/zerx-lab/FluxDown",
       "type": "portable",
       "source": {
         "kind": "github",
@@ -241,7 +241,7 @@
     {
       "id": "Win11",
       "name": "Windows 11 商业版",
-      "description": "Windows 11 安装镜像（来源 NTriver，Business 简体中文 x64 镜像）",
+      "description": "Windows 11 商业版安装镜像（NTriver 提供，简体中文 x64）",
       "group": "系统镜像",
       "homepage": "https://ntriver.org/download-windows-11",
       "type": "download",
@@ -728,9 +728,9 @@
     {
       "id": "opencode-cli",
       "name": "OpenCode CLI",
-      "description": "终端里的 AI 编程助手（命令行）",
+      "description": "终端 AI 编程助手",
       "group": "AI Agent",
-      "homepage": "https://opencode.ai/v2/docs",
+      "homepage": "https://opencode.ai/docs/",
       "type": "portable",
       "source": {
         "kind": "json",
@@ -765,7 +765,7 @@
     {
       "id": "opencode-desktop",
       "name": "OpenCode Desktop",
-      "description": "opencode 桌面客户端（AI 编程助手）",
+      "description": "OpenCode 桌面客户端（AI 编程助手）",
       "group": "AI Agent",
       "homepage": "https://opencode.ai/",
       "type": "portable",
@@ -1556,7 +1556,7 @@
       "name": "Mozilla Firefox",
       "description": "网页浏览器",
       "group": "浏览器",
-      "homepage": "https://ftp.mozilla.org/pub/firefox/releases/",
+      "homepage": "https://www.mozilla.org/zh-CN/firefox/",
       "type": "installer",
       "source": {
         "kind": "listing",
@@ -1620,7 +1620,7 @@
     {
       "id": "weixin",
       "name": "微信",
-      "description": "微信",
+      "description": "腾讯微信桌面客户端",
       "homepage": "https://pc.weixin.qq.com/",
       "type": "installer",
       "source": {
@@ -2097,7 +2097,7 @@
     {
       "id": "fnSync",
       "name": "飞牛同步",
-      "description": "飞牛同步 Windows 客户端（在电脑与 fnOS 之间保持文件同步）",
+      "description": "飞牛同步 Windows 客户端（与 fnOS 保持文件同步）",
       "group": "飞牛",
       "homepage": "https://fnnas.com/download",
       "type": "portable",
@@ -2135,7 +2135,7 @@
     {
       "id": "pwsh",
       "name": "PowerShell 7",
-      "description": "PowerShell 7",
+      "description": "PowerShell 命令行 Shell 与脚本环境（官方 zip 便携版）",
       "homepage": "https://github.com/PowerShell/PowerShell/releases",
       "type": "portable",
       "source": {
@@ -2254,7 +2254,7 @@
     },
     {
       "id": "DiskGenius",
-      "description": "磁盘分区、数据恢复与分区管理工具",
+      "description": "磁盘分区与数据恢复工具",
       "group": "系统工具",
       "homepage": "https://www.diskgenius.cn/",
       "type": "portable",
@@ -2418,8 +2418,9 @@
     },
     {
       "id": "ChatGPT",
-      "description": "OpenAI 桌面客户端",
+      "description": "ChatGPT 桌面客户端",
       "group": "AI Agent",
+      "homepage": "https://developers.openai.com/codex/app/windows/",
       "type": "installer",
       "source": {
         "kind": "direct",
@@ -2444,6 +2445,7 @@
       "name": "Codex CLI",
       "description": "OpenAI Codex 命令行客户端",
       "group": "AI Agent",
+      "homepage": "https://github.com/openai/codex",
       "type": "portable",
       "source": {
         "kind": "github",
@@ -2479,6 +2481,7 @@
       "name": "CodeBuddy Code",
       "description": "CodeBuddy Code 命令行客户端",
       "group": "AI Agent",
+      "homepage": "https://www.codebuddy.cn/",
       "type": "portable",
       "source": {
         "kind": "direct",
@@ -2586,7 +2589,7 @@
     },
     {
       "id": "yt-dlp",
-      "description": "命令行界面的流行媒体下载工具",
+      "description": "命令行媒体下载工具",
       "group": "下载",
       "homepage": "https://github.com/yt-dlp/yt-dlp",
       "type": "file",
@@ -2620,6 +2623,8 @@
     {
       "id": "Antigravity-App",
       "name": "Antigravity App",
+      "description": "Google 的 AI 编程桌面应用",
+      "homepage": "https://antigravity.google/",
       "type": "portable",
       "group": "AI Agent",
       "source": {
@@ -2641,6 +2646,8 @@
     {
       "id": "Antigravity-CLI",
       "name": "Antigravity CLI",
+      "description": "Google Antigravity 命令行客户端",
+      "homepage": "https://antigravity.google/product/antigravity-cli",
       "type": "file",
       "group": "AI Agent",
       "source": {
@@ -2656,8 +2663,9 @@
     {
       "id": "Motty",
       "name": "Motty",
-      "description": "原生桌面 SSH 客户端，将 SSH、SFTP、端口转发、VNC/RDP 远程桌面与 AI 助手、MCP 集成在同一窗口，Go 构建无 webview",
+      "description": "桌面 SSH 客户端（含 SFTP、端口转发、VNC/RDP 远程桌面与 AI 助手、MCP，无 webview）",
       "group": "终端",
+      "homepage": "https://github.com/t8y2/motty",
       "type": "portable",
       "source": {
         "kind": "github",
@@ -2680,8 +2688,9 @@
     {
       "id": "BrimDeck",
       "name": "BrimDeck",
-      "description": "Windows 11 桌面灵动岛，集中展示 AI 编码工具配额用量、媒体控制与系统监控，附剪贴板历史和文件暂存，C#/WPF 原生",
+      "description": "Windows 11 桌面灵动岛（AI 编码工具配额用量、媒体控制、系统监控、剪贴板历史与文件暂存）",
       "group": "系统工具",
+      "homepage": "https://github.com/MoFeng2223/BrimDeck",
       "type": "portable",
       "source": {
         "kind": "github",
@@ -2698,8 +2707,9 @@
     {
       "id": "SnowShot",
       "name": "Snow Shot",
-      "description": "免费开源截图录屏工具，支持截图标注、滚动长截图、离线 OCR、二维码识别与贴图置顶，Qt/Rust 构建",
+      "description": "截图录屏工具（标注、滚动长截图、离线 OCR、二维码识别、贴图置顶）",
       "group": "截图工具",
+      "homepage": "https://github.com/mg-chao/snow-shot",
       "type": "portable",
       "source": {
         "kind": "github",
@@ -2719,8 +2729,9 @@
     {
       "id": "Orca",
       "name": "Orca",
-      "description": "面向并行编码 agent 的桌面 IDE，并排运行 Claude Code、Codex、Gemini 等 CLI 并配合隔离 git worktree 开发",
+      "description": "并行运行多个编码 agent 的桌面 IDE（支持 Claude Code、Codex 等 CLI 与隔离 git worktree）",
       "group": "AI Agent",
+      "homepage": "https://github.com/stablyai/orca",
       "type": "portable",
       "source": {
         "kind": "github",
