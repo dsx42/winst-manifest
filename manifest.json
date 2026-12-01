@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.11.28",
+  "_manifestVersion": "2026.12.1",
   "apps": [
     {
       "id": "winst",
@@ -2652,6 +2652,85 @@
       "postInstallCopy": [{"from": "cli_windows_x64.exe", "to": "agy.exe", "move": true}],
       "detect": {"method": "cliVersion", "versionArgs": "--version"},
       "addToPath": true
+    },
+    {
+      "id": "Motty",
+      "name": "Motty",
+      "description": "原生桌面 SSH 客户端，将 SSH、SFTP、端口转发、VNC/RDP 远程桌面与 AI 助手、MCP 集成在同一窗口，Go 构建无 webview",
+      "group": "终端",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "t8y2/motty",
+        "files": [{
+          "file": "motty-*-windows-amd64.zip",
+          "checksum": {"file": "SHA256SUMS"}
+        }]
+      },
+      "keep": [
+        "motty-data/session-logs.db",
+        "motty-data/config.db",
+        "motty-data/ai.db",
+        "motty-data/secrets-layout"
+      ],
+      "mainExe": "motty.exe",
+      "detect": {"method": "fileVersion"},
+      "shortcuts": {"desktop": true, "startMenu": true}
+    },
+    {
+      "id": "BrimDeck",
+      "name": "BrimDeck",
+      "description": "Windows 11 桌面灵动岛，集中展示 AI 编码工具配额用量、媒体控制与系统监控，附剪贴板历史和文件暂存，C#/WPF 原生",
+      "group": "系统工具",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "MoFeng2223/BrimDeck",
+        "files": [{
+          "file": "BrimDeck-*-Portable-x64.zip",
+          "checksum": {"file": "SHA256SUMS.txt"}
+        }]
+      },
+      "mainExe": "BrimDeck.exe",
+      "detect": {"method": "fileVersion"},
+      "shortcuts": {"desktop": true, "startMenu": true}
+    },
+    {
+      "id": "SnowShot",
+      "name": "Snow Shot",
+      "description": "免费开源截图录屏工具，支持截图标注、滚动长截图、离线 OCR、二维码识别与贴图置顶，Qt/Rust 构建",
+      "group": "截图工具",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "mg-chao/snow-shot",
+        "files": [{
+          "url": "snow-shot-{version}-windows-x64-portable.zip",
+          "versionRewrite": [{"stripPrefix": "v", "stripSuffix": "_snow-shot"}],
+          "checksum": {"file": "snow-shot-{version}-windows-x64-portable.zip.sha256"}
+        }],
+        "version": {"rewrite": [{"stripPrefix": "v", "stripSuffix": "_snow-shot"}]}
+      },
+      "keep": ["bin/portable"],
+      "mainExe": "bin/snow_shot.exe",
+      "detect": {"method": "fileVersion"},
+      "shortcuts": {"desktop": true, "startMenu": true}
+    },
+    {
+      "id": "Orca",
+      "name": "Orca",
+      "description": "面向并行编码 agent 的桌面 IDE，并排运行 Claude Code、Codex、Gemini 等 CLI 并配合隔离 git worktree 开发",
+      "group": "AI Agent",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "stablyai/orca",
+        "files": [{"file": "orca-windows-setup.exe"}]
+      },
+      "stripTopDir": "$PLUGINSDIR/app-64.7z",
+      "mainExe": "Orca.exe",
+      "detect": {"method": "fileVersion"},
+      "shortcuts": {"desktop": true, "startMenu": true}
     }
   ]
 }
