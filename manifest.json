@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.2",
+  "_manifestVersion": "2026.12.3",
   "apps": [
     {
       "id": "winst",
@@ -1372,7 +1372,8 @@
       "stripTopDir": false,
       "postInstall": [
         {
-          "exe": "Install_MPCVR_64.cmd",
+          "exe": "%ComSpec%",
+          "args": "/d /e:on /v:off /s /c \"\"{installDir}\\Install_MPCVR_64.cmd\" <nul & exit /b\"",
           "requireAdmin": true
         }
       ],
@@ -1381,8 +1382,9 @@
       "uninstall": {
         "commands": [
           {
-            "exe": "Uninstall_MPCVR_64.cmd",
+            "exe": "%ComSpec%",
             "requireAdmin": true,
+            "args": "/d /e:on /v:off /s /c \"\"{installDir}\\Uninstall_MPCVR_64.cmd\" <nul & exit /b\"",
             "timeoutSec": 120
           }
         ]
