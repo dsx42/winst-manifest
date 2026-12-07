@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.3",
+  "_manifestVersion": "2026.12.7",
   "apps": [
     {
       "id": "winst",
@@ -868,9 +868,9 @@
         "files": [{"file": "*.exe", "urlKey": "url"}]
       },
       "stripTopDir": "$PLUGINSDIR\\app-64.7z",
-      "mainExe": "WorkBuddy.exe",
+      "mainExe": "versions\\{version}\\WorkBuddy-app.exe",
       "shortcuts": {"desktop": true, "startMenu": true},
-      "detect": {"method": "fileVersion"}
+      "detect": {"method": "fileVersion", "pathGlob": "{installDir}\\versions\\*\\WorkBuddy-app.exe"}
     },
     {
       "id": "JetBrainsMapleMono",
