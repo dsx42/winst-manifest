@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.7",
+  "_manifestVersion": "2026.12.8",
   "apps": [
     {
       "id": "winst",
@@ -1457,6 +1457,26 @@
       "keep": ["portable_config"],
       "mainExe": "mpv.exe",
       "shortcuts": {"desktop": true, "startMenu": true}
+    },
+    {
+      "id": "VisionMPV",
+      "description": "视界 MPV 杜比视界影音播放器（基于 mpv，支持海报墙、蓝光原盘、HDR 与全景声）",
+      "group": "影音",
+      "homepage": "https://github.com/sunweike/VisionMPV",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "sunweike/VisionMPV",
+        "files": [
+          {
+            "url": "VisionMPV_v{version}.zip",
+            "checksum": {"file": "https://github.com/sunweike/VisionMPV/releases/expanded_assets/v{version}", "format": "digest"}
+          }
+        ]
+      },
+      "mainExe": "vision-desktop.exe",
+      "shortcuts": {"desktop": true, "startMenu": true},
+      "detect": {"method": "fileVersion"}
     },
     {
       "id": "tinyMediaManager",
