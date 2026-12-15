@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.8",
+  "_manifestVersion": "2026.12.15",
   "apps": [
     {
       "id": "winst",
@@ -1187,6 +1187,29 @@
       "mainExe": "DiskGenius.exe",
       "shortcuts": {"desktop": true, "startMenu": true},
       "detect": {"method": "fileVersion"}
+    },
+    {
+      "id": "PawnIO",
+      "description": "脚本化通用内核驱动，为硬件检测工具提供底层硬件访问",
+      "group": "系统工具",
+      "homepage": "https://pawnio.eu/",
+      "type": "installer",
+      "source": {
+        "kind": "github",
+        "repo": "namazso/PawnIO.Setup",
+        "files": [
+          {
+            "url": "PawnIO_setup.exe",
+            "checksum": {
+              "file": "https://github.com/namazso/PawnIO.Setup/releases/expanded_assets/{version}",
+              "format": "digest"
+            }
+          }
+        ]
+      },
+      "detect": {"method": "registry", "name": "product:PawnIO"},
+      "installArgs": "-install -silent",
+      "uninstall": {"args": "-silent"}
     },
     {
       "id": "NVIDIA-App",
