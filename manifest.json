@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.15",
+  "_manifestVersion": "2026.12.17",
   "apps": [
     {
       "id": "winst",
@@ -854,6 +854,34 @@
       "mainExe": "Orca.exe",
       "shortcuts": {"desktop": true, "startMenu": true},
       "detect": {"method": "fileVersion"}
+    },
+    {
+      "id": "T3-Code",
+      "name": "T3 Code",
+      "description": "在本机统一调度 Claude Code、Codex、OpenCode 等编码 agent 的桌面客户端",
+      "group": "AI 工具",
+      "homepage": "https://t3.codes",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "pingdotgg/t3code",
+        "files": [
+          {
+            "file": "T3-Code-*-x64.exe",
+            "checksum": {
+              "file": "https://github.com/pingdotgg/t3code/releases/expanded_assets/v{version}",
+              "format": "digest"
+            }
+          }
+        ]
+      },
+      "stripTopDir": "$PLUGINSDIR/app-64.7z",
+      "mainExe": "T3 Code (Beta).exe",
+      "shortcuts": { "desktop": true, "startMenu": true },
+      "detect": {
+        "method": "fileVersion",
+        "pathGlob": "{installDir}\\T3 Code*.exe"
+      }
     },
     {
       "id": "WorkBuddy",
