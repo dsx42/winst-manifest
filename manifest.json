@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.17",
+  "_manifestVersion": "2026.12.21",
   "apps": [
     {
       "id": "winst",
@@ -204,6 +204,7 @@
       "source": {
         "kind": "page",
         "pageUrl": "https://ntriver.org/download-windows-11",
+        "fetchWith": "browser",
         "link": {"href": "https://ntriver.org/drive?zh-cn_windows_11_business*_x64_*.iso"},
         "thenClick": [{"class": "download-button"}],
         "version": {"between": ["version_", "_x64"]},
@@ -724,15 +725,15 @@
         "files": [
           {
             "match": {"distribution": "opencode"},
-            "urlKey": "metadata.files.'opencode-desktop-win-x64.exe'.url",
-            "checksum": {"key": "metadata.files.'opencode-desktop-win-x64.exe'.sha256"}
+            "urlKey": "metadata.files.'opencode-desktop-win-x64.zip'.url",
+            "checksum": {"key": "metadata.files.'opencode-desktop-win-x64.zip'.sha256"}
           }
         ]
       },
-      "stripTopDir": "$PLUGINSDIR\\app-64.7z",
-      "mainExe": "OpenCode.exe",
+      "stripTopDir": false,
+      "mainExe": "opencode-desktop.exe",
       "shortcuts": {"desktop": true, "startMenu": true},
-      "detect": {"method": "fileVersion"}
+      "detect": {"method": "fileVersion", "pathGlob": "{installDir}\\opencode-desktop.dll"}
     },
     {
       "id": "Codex-CLI",
@@ -853,7 +854,12 @@
       "stripTopDir": "$PLUGINSDIR/app-64.7z",
       "mainExe": "Orca.exe",
       "shortcuts": {"desktop": true, "startMenu": true},
-      "detect": {"method": "fileVersion"}
+      "detect": {
+        "method": "cliVersion",
+        "exe": "resources\\bin\\orca.exe",
+        "versionArgs": "--version",
+        "versionKind": "semver"
+      }
     },
     {
       "id": "T3-Code",
@@ -895,10 +901,10 @@
         "version": {"key": "version", "rewrite": {"from": "{major}.{minor}.{patch}.{build}", "to": "{major}.{minor}.{patch}"}},
         "files": [{"file": "*.exe", "urlKey": "url"}]
       },
-      "stripTopDir": "$PLUGINSDIR\\app-64.7z",
-      "mainExe": "versions\\{version}\\WorkBuddy-app.exe",
+      "stripTopDir": "$PLUGINSDIR\\app-64.7z\\versions\\*\\",
+      "mainExe": "WorkBuddy-app.exe",
       "shortcuts": {"desktop": true, "startMenu": true},
-      "detect": {"method": "fileVersion", "pathGlob": "{installDir}\\versions\\*\\WorkBuddy-app.exe"}
+      "detect": {"method": "fileVersion", "pathGlob": "{installDir}\\WorkBuddy-app.exe"}
     },
     {
       "id": "JetBrainsMapleMono",
