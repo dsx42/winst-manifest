@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.21",
+  "_manifestVersion": "2026.12.24",
   "apps": [
     {
       "id": "winst",
@@ -204,9 +204,8 @@
       "source": {
         "kind": "page",
         "pageUrl": "https://ntriver.org/download-windows-11",
-        "fetchWith": "browser",
         "link": {"href": "https://ntriver.org/drive?zh-cn_windows_11_business*_x64_*.iso"},
-        "thenClick": [{"class": "download-button"}],
+        "thenPasteUrl": true,
         "version": {"between": ["version_", "_x64"]},
         "files": [{"file": "*.iso", "checksum": {"format": "page"}}]
       }
@@ -425,7 +424,23 @@
         "files": [{"url": "https://www.python.org/ftp/python/{version}/python-{version}-amd64.zip"}]
       },
       "stripTopDir": false,
-      "postInstall": [{"exe": "python.exe", "args": "-m pip install --upgrade --force-reinstall pip"}],
+      "postInstall": [{"exe": "python.exe", "args": "-I -m pip install --upgrade --force-reinstall pip"}],
+      "restoreOnUpdate": {
+        "list": {
+          "exe": "python.exe",
+          "args": "-I -m pip inspect --path \"{installDir}\\Lib\\site-packages\"",
+          "jsonPath": "installed",
+          "where": {"requested": true},
+          "itemPath": "metadata"
+        },
+        "install": {
+          "type": "missing",
+          "version": "original",
+          "exe": "python.exe",
+          "args": "-I -m pip install --upgrade",
+          "append": {"versionSeparator": "==", "batch": true}
+        }
+      },
       "mainExe": "python.exe",
       "addToPath": ["%PYTHON_HOME%", "%PYTHON_HOME%\\Scripts"],
       "env": {"PYTHON_HOME": "{installDir}"},
@@ -448,6 +463,19 @@
             "checksum": {"file": "SHASUMS256.txt", "format": "sha256sums"}
           }
         ]
+      },
+      "restoreOnUpdate": {
+        "list": {
+          "exe": "node.exe",
+          "args": "\"{installDir}\\node_modules\\npm\\bin\\npm-cli.js\" query -g --prefix \"{installDir}\" \":root > *\""
+        },
+        "install": {
+          "type": "missing",
+          "version": "last",
+          "exe": "node.exe",
+          "args": "\"{installDir}\\node_modules\\npm\\bin\\npm-cli.js\" install -g --prefix \"{installDir}\" --",
+          "append": {"lastSuffix": "@latest", "versionSeparator": "@"}
+        }
       },
       "mainExe": "node.exe",
       "addToPath": ["%NODE_HOME%"],
@@ -890,6 +918,32 @@
       }
     },
     {
+      "id": "Paseo",
+      "description": "在电脑和手机上管理多个 AI 编程助手",
+      "group": "AI 工具",
+      "homepage": "https://github.com/getpaseo/paseo",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "getpaseo/paseo",
+        "files": [
+          {
+            "file": "Paseo-Setup-{version}-x64.zip",
+            "checksum": {"file": "https://github.com/getpaseo/paseo/releases/expanded_assets/v{version}", "format": "digest"}
+          }
+        ]
+      },
+      "stripTopDir": false,
+      "mainExe": "Paseo.exe",
+      "shortcuts": {"desktop": true, "startMenu": true},
+      "detect": {
+        "method": "cliVersion",
+        "exe": "resources\\bin\\paseo.cmd",
+        "versionArgs": "--version",
+        "versionKind": "semver"
+      }
+    },
+    {
       "id": "WorkBuddy",
       "description": "AI Agent 办公助手",
       "group": "AI 工具",
@@ -1244,6 +1298,28 @@
       "detect": {"method": "registry", "name": "product:PawnIO"},
       "installArgs": "-install -silent",
       "uninstall": {"args": "-silent"}
+    },
+    {
+      "id": "FanTuner",
+      "description": "神舟 QNLXS（BIOS SP122）双风扇监测与调速工具",
+      "group": "系统工具",
+      "homepage": "https://github.com/dsx42/FanTuner",
+      "type": "portable",
+      "dependencies": ["PawnIO"],
+      "source": {
+        "kind": "github",
+        "repo": "dsx42/FanTuner",
+        "files": [
+          {
+            "file": "FanTuner-{version}-win-x64.zip",
+            "checksum": {"file": "https://github.com/dsx42/FanTuner/releases/expanded_assets/v{version}", "format": "digest"}
+          }
+        ]
+      },
+      "stripTopDir": false,
+      "mainExe": "FanTuner.exe",
+      "shortcuts": {"desktop": true, "startMenu": true},
+      "detect": {"method": "fileVersion"}
     },
     {
       "id": "NVIDIA-App",
