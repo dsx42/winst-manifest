@@ -1064,7 +1064,7 @@
       "source": {
         "kind": "github",
         "repo": "concord-net/FlClash",
-        "files": [{"url": "FlClash-{version}-windows-amd64-portable.zip", "checksum": {"file": "SHA256SUMS", "format": "sha256sums"}}]
+        "files": [{"url": "FlClash-{version}-windows-amd64-portable.zip", "checksum": {"file": "https://github.com/concord-net/FlClash/releases/expanded_assets/v{version}", "format": "digest"}}]
       },
       "stripTopDir": false,
       "mainExe": "FlClash.exe",
@@ -1081,7 +1081,7 @@
       "source": {
         "kind": "github",
         "repo": "concord-net/FlClash",
-        "files": [{"url": "FlClash-{version}-android-arm64.apk", "checksum": {"file": "SHA256SUMS", "format": "sha256sums"}}]
+        "files": [{"url": "FlClash-{version}-android-arm64.apk", "checksum": {"file": "https://github.com/concord-net/FlClash/releases/expanded_assets/v{version}", "format": "digest"}}]
       }
     },
     {
