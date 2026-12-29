@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.24",
+  "_manifestVersion": "2026.12.29",
   "apps": [
     {
       "id": "winst",
@@ -714,6 +714,27 @@
       "detect": {"method": "fileVersion"}
     },
     {
+      "id": "Winc",
+      "description": "基于 Rust 的轻量桌面代码编辑器",
+      "group": "编辑器",
+      "homepage": "https://winc.si",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "DEEIX-AI/Winc",
+        "files": [
+          {
+            "file": "Winc-*-windows-x64-portable.zip",
+            "checksum": {"file": "https://github.com/DEEIX-AI/Winc/releases/expanded_assets/v{version}", "format": "digest"}
+          }
+        ]
+      },
+      "stripTopDir": false,
+      "mainExe": "winc.exe",
+      "shortcuts": {"desktop": true, "startMenu": true},
+      "detect": {"method": "fileVersion"}
+    },
+    {
       "id": "opencode-cli",
       "name": "OpenCode CLI",
       "description": "终端 AI 编程助手",
@@ -1102,6 +1123,27 @@
       "detect": {"method": "fileVersion", "pathGlob": "{installDir}\\rustdesk.exe"}
     },
     {
+      "id": "TailRemote",
+      "description": "基于 Tailscale 与局域网的低延迟远程桌面",
+      "group": "网络",
+      "homepage": "https://tailremote.com",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "LewisOrton/tailremote",
+        "files": [
+          {
+            "file": "TailRemote-windows-x64.zip",
+            "checksum": {"file": "https://github.com/LewisOrton/tailremote/releases/expanded_assets/v{version}", "format": "digest"}
+          }
+        ]
+      },
+      "stripTopDir": true,
+      "mainExe": "TailRemote.exe",
+      "shortcuts": {"desktop": true, "startMenu": true},
+      "detect": {"method": "fileVersion"}
+    },
+    {
       "id": "uTools",
       "description": "效率工具集合",
       "group": "效率工具",
@@ -1141,6 +1183,26 @@
       "mainExe": "WinMergeU.exe",
       "shortcuts": {"desktop": true, "startMenu": true},
       "detect": {"method": "fileVersion"}
+    },
+    {
+      "id": "Arke",
+      "description": "基于 Rust 的 Windows 文件管理器",
+      "group": "效率工具",
+      "homepage": "https://arke.page",
+      "type": "file",
+      "source": {
+        "kind": "github",
+        "repo": "Koimsurai/Arke",
+        "files": [
+          {
+            "file": "arke-{version}.exe",
+            "checksum": {"file": "https://github.com/Koimsurai/Arke/releases/expanded_assets/v{version}", "format": "digest"}
+          }
+        ]
+      },
+      "postInstallCopy": [{"from": "arke-{version}.exe", "to": "arke.exe", "move": true}],
+      "shortcuts": {"desktop": true, "startMenu": true},
+      "detect": {"method": "fileVersion", "pathGlob": "{installDir}\\arke.exe"}
     },
     {
       "id": "SumatraPDF",
