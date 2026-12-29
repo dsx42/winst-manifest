@@ -1238,7 +1238,15 @@
       },
       "mainExe": "PixPin.exe",
       "shortcuts": {"desktop": true, "startMenu": true},
-      "detect": {"method": "fileVersion"}
+      "detect": {"method": "fileVersion"},
+      "uninstall": {
+        "commands": [
+          {
+            "exe": "%__APPDIR__%powershell.exe",
+            "args": "-NoProfile -NonInteractive -Command \"Get-AppxPackage -Name PixPinContextMenu -ErrorAction Stop | Remove-AppxPackage -ErrorAction Stop\""
+          }
+        ]
+      }
     },
     {
       "id": "Snipaste",
