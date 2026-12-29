@@ -1059,12 +1059,12 @@
       "id": "FlClash",
       "description": "Clash 客户端",
       "group": "网络",
-      "homepage": "https://github.com/chen08209/FlClash",
+      "homepage": "https://github.com/concord-net/FlClash",
       "type": "portable",
       "source": {
         "kind": "github",
-        "repo": "chen08209/FlClash",
-        "files": [{"url": "FlClash-{version}-windows-amd64.zip", "checksum": {"file": "SHA256SUMS", "format": "sha256sums"}}]
+        "repo": "concord-net/FlClash",
+        "files": [{"url": "FlClash-{version}-windows-amd64-portable.zip", "checksum": {"file": "SHA256SUMS", "format": "sha256sums"}}]
       },
       "stripTopDir": false,
       "mainExe": "FlClash.exe",
@@ -1076,12 +1076,12 @@
       "name": "FlClash Android",
       "description": "Clash 客户端安卓版（arm64-v8a 安装包）",
       "group": "网络",
-      "homepage": "https://github.com/chen08209/FlClash",
+      "homepage": "https://github.com/concord-net/FlClash",
       "type": "download",
       "source": {
         "kind": "github",
-        "repo": "chen08209/FlClash",
-        "files": [{"url": "FlClash-{version}-android-arm64-v8a.apk", "checksum": {"file": "SHA256SUMS", "format": "sha256sums"}}]
+        "repo": "concord-net/FlClash",
+        "files": [{"url": "FlClash-{version}-android-arm64.apk", "checksum": {"file": "SHA256SUMS", "format": "sha256sums"}}]
       }
     },
     {
