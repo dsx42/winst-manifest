@@ -1243,7 +1243,7 @@
         "commands": [
           {
             "exe": "%__APPDIR__%powershell.exe",
-            "args": "-NoProfile -NonInteractive -Command \"Get-AppxPackage -Name PixPinContextMenu -ErrorAction Stop | Remove-AppxPackage -ErrorAction Stop\""
+            "args": "-NoProfile -NonInteractive -Command \"$pkg = Get-AppxPackage -Name PixPinContextMenu -ErrorAction Stop; if ($pkg) { $pkg | Remove-AppxPackage -ErrorAction Stop; Start-Sleep -Seconds 5 }\""
           }
         ]
       }
