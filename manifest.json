@@ -1,5 +1,5 @@
 {
-  "_manifestVersion": "2026.12.29",
+  "_manifestVersion": "2026.12.31",
   "apps": [
     {
       "id": "winst",
@@ -493,6 +493,27 @@
       "mainExe": "bin\\git.exe",
       "addToPath": ["{installDir}\\bin"],
       "detect": {"method": "cliVersion", "versionArgs": "--version", "versionBetween": ["git version "]}
+    },
+    {
+      "id": "GitHub-CLI",
+      "description": "GitHub 官方命令行客户端，管理仓库、Issue 和 Pull Request",
+      "group": "开发工具",
+      "homepage": "https://cli.github.com",
+      "type": "portable",
+      "source": {
+        "kind": "github",
+        "repo": "cli/cli",
+        "files": [
+          {
+            "file": "gh_{version}_windows_amd64.zip",
+            "checksum": {"file": "https://github.com/cli/cli/releases/expanded_assets/v{version}", "format": "digest"}
+          }
+        ]
+      },
+      "stripTopDir": false,
+      "mainExe": "bin\\gh.exe",
+      "addToPath": ["{installDir}\\bin"],
+      "detect": {"method": "cliVersion", "versionArgs": "--version", "versionBetween": ["gh version ", " "], "versionKind": "semver"}
     },
     {
       "id": "Gradle",
